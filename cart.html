@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebStore | Cart 🛒</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- navbar -->
+    <nav class="navbarContrainer">
+      <div class="logo">WebStore</div>
+      <div class="menu-items">
+        <a href="./HomePage.html">Home</a>
+        <div class="dropdown">
+          <span>Categories</span>
+          <div class="dropdown-content">
+            <a href="./HomePage.html">Mobile</a>
+            <a href="./HomePage.html">Laptop</a>
+            <a href="./HomePage.html">Watches</a>
+            <a href="./HomePage.html">Audio</a>
+            <a href="./HomePage.html">Cameras</a>
+            <a href="./HomePage.html">Gaming</a>
+          </div>
+        </div>
+        <a href="">About</a>
+      </div>
+      <div class="searchBox">
+        <input
+          type="search"
+          id="search"
+          placeholder="search a product ......"
+          disabled
+        />
+      </div>
+      <div class="nav-right">
+        <img
+          src="https://avatars.githubusercontent.com/u/136903192?v=4&size=64"
+          alt="Profile"
+          id="ProfileImage"
+        />
+        <a href="./wishlist.html"
+          >Wishlist❤️ <span id="wishlist-badge" class="wishlist-badge"></span
+        ></a>
+        <a href="./cart.html"
+          >Cart🛒 <span id="cart-badge" class="cart-badge"></span
+        ></a>
+      </div>
+    </nav>
+
+    <!-- Cart Page Content -->
+    <div class="cart-page">
+      <h1 class="cart-title">Your Shopping Cart 🛒</h1>
+
+      <div class="cart-layout">
+        <!-- Cart Items -->
+        <section id="cart-items-container" class="cart-items-section">
+          <!-- Populated by JS -->
+        </section>
+
+        <!-- Order Summary -->
+        <aside class="order-summary">
+          <h2>Order Summary</h2>
+          <div class="summary-row">
+            <span>Items (<span id="summary-count">0</span>)</span>
+            <span id="summary-subtotal">₹ 0</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery</span>
+            <span class="free-tag">FREE</span>
+          </div>
+          <div class="summary-row discount-row">
+            <span>Discount (10%)</span>
+            <span id="summary-discount" class="discount-val">- ₹ 0</span>
+          </div>
+          <hr />
+          <div class="summary-row total-row">
+            <strong>Total</strong>
+            <strong id="summary-total">₹ 0</strong>
+          </div>
+          <button class="checkout-btn" id="checkout-btn" onclick="checkout()">
+            Proceed to Checkout →
+          </button>
+          <a href="./HomePage.html" class="continue-shopping"
+            >← Continue Shopping</a
+          >
+        </aside>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <footer class="main-footer">
+      <div class="footer-container">
+        <div class="footer-section about">
+          <h2 class="logo">WebStore</h2>
+          <p>
+            Your one-stop destination for premium electronics. Quality products,
+            24/7 support, and the best prices guaranteed.
+          </p>
+          <div class="developer-info">
+            <strong>Developed by:</strong>
+            <span>Arun Kumar HP</span>
+            <!-- <small>Information Science & Engineering Undergraduate</small> -->
+          </div>
+        </div>
+
+        <div class="footer-section links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="./HomePage.html">Home</a></li>
+            <li><a href="./cart.html">Shopping Cart</a></li>
+            <li><a href="./wishlist.html">My Wishlist</a></li>
+            <li><a href="./login.html">Login</a></li>
+            <li><a href="./signup.html">Register</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section contact">
+          <h3>Contact Info</h3>
+          <p>📍 Mandya, Karnataka, India</p>
+          <p>
+            📧
+            <a href="mailto:arunaa1257@gmail.com">arunaa1257@gmail.com</a>
+          </p>
+          <p>📞 <a href="tel:+918073013487">+91 8073013487</a></p>
+          <div class="social-links">
+            <a
+              href="https://linkedin.com/in/arun-kumar-hp"
+              target="_blank"
+              title="LinkedIn"
+              >LinkedIn</a
+            >
+            <a
+              href="https://github.com/Arungithub12"
+              target="_blank"
+              title="GitHub"
+              >GitHub</a
+            >
+            <a
+              href="https://arun1257.netlify.app/"
+              target="_blank"
+              title="Portfolio"
+              >Website</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          &copy; 2026 WebStore. All Rights Reserved. Designed by Arun Kumar HP.
+        </p>
+      </div>
+    </footer>
+
+    <script src="./script/cart.js"></script>
+  </body>
+</html>
