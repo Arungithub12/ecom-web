@@ -18,5 +18,5 @@ form.onsubmit=(e)=>{
 
     localStorage.setItem("userDetails",jsonObj)
     alert("User Register Succcessfully");
-    window.location.href = "login.html"
+    window.location.href = "index.html"
 }

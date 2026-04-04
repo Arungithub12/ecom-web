@@ -3,7 +3,15 @@ let ProfileImage = document.getElementById('ProfileImage');
 let storedData = JSON.parse(localStorage.getItem('userDetails'));
 if (storedData && storedData.imageUrl) {
     ProfileImage.src = storedData.imageUrl;
+} else {
+    // Default fallback if no user is logged in
+    ProfileImage.src = "./Arun.jpg";
 }
+
+// Ensure the image exists (fallback if the saved URL is broken)
+ProfileImage.onerror = function() {
+    this.src = "./Arun.jpg";
+};
 
 function updateCartBadge() {
     let cart = JSON.parse(localStorage.getItem('cart')) || [];

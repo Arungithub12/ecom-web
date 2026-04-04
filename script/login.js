@@ -14,7 +14,7 @@ myForm.onsubmit = (e) => {
     if (storedData) {
         if (email === storedData.email && password === storedData.password) {
             alert("Login successfull")
-            window.location.href = "HomePage.html"
+            window.location.href = "home.html"
         } else {
             alert("Invalid User Details")
         }

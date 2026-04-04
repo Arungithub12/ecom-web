@@ -5,7 +5,15 @@ let ProfileImage = document.getElementById('ProfileImage');
 let storedData = JSON.parse(localStorage.getItem('userDetails'));
 if (storedData && storedData.imageUrl) {
     ProfileImage.src = storedData.imageUrl;
+} else {
+    // Default fallback if no user is logged in
+    ProfileImage.src = "./Arun.jpg";
 }
+
+// Ensure the image exists (fallback if the saved URL is broken)
+ProfileImage.onerror = function() {
+    this.src = "./Arun.jpg";
+};
 
 // Load wishlist from localStorage
 function getWishlist() {
@@ -41,7 +49,7 @@ function renderWishlist() {
                 <div class="empty-icon">❤️</div>
                 <h2>Your wishlist is empty!</h2>
                 <p>Save items you love to revisit them later.</p>
-                <a href="./HomePage.html" class="continue-shopping" style="display:inline-block;margin-top:16px;">Browse Products →</a>
+                <a href="./home.html" class="continue-shopping" style="display:inline-block;margin-top:16px;">Browse Products →</a>
             </div>`;
         updateWishlistBadge();
         updateCartBadge();

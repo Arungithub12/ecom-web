@@ -16,16 +16,16 @@
     <nav class="navbarContrainer">
       <div class="logo">WebStore</div>
       <div class="menu-items">
-        <a href="./HomePage.html">Home</a>
+        <a href="./home.html">Home</a>
         <div class="dropdown">
           <span>Categories</span>
           <div class="dropdown-content">
-            <a href="./HomePage.html">Mobile</a>
-            <a href="./HomePage.html">Laptop</a>
-            <a href="./HomePage.html">Watches</a>
-            <a href="./HomePage.html">Audio</a>
-            <a href="./HomePage.html">Cameras</a>
-            <a href="./HomePage.html">Gaming</a>
+            <a href="./home.html">Mobile</a>
+            <a href="./home.html">Laptop</a>
+            <a href="./home.html">Watches</a>
+            <a href="./home.html">Audio</a>
+            <a href="./home.html">Cameras</a>
+            <a href="./home.html">Gaming</a>
           </div>
         </div>
         <a href="">About</a>
@@ -40,7 +40,7 @@
       </div>
       <div class="nav-right">
         <img
-          src="https://avatars.githubusercontent.com/u/136903192?v=4&size=64"
+          src="./Arun.jpg"
           alt="Profile"
           id="ProfileImage"
         />
@@ -50,6 +50,7 @@
         <a href="./cart.html"
           >Cart🛒 <span id="cart-badge" class="cart-badge"></span
         ></a>
+        <a href="./orders.html">Orders📦</a>
       </div>
     </nav>
 
@@ -86,10 +87,52 @@
           <button class="checkout-btn" id="checkout-btn" onclick="checkout()">
             Proceed to Checkout →
           </button>
-          <a href="./HomePage.html" class="continue-shopping"
+          <a href="./home.html" class="continue-shopping"
             >← Continue Shopping</a
           >
         </aside>
+      </div>
+    </div>
+
+    <!-- Checkout Modal Overlay -->
+    <div id="checkout-overlay" class="checkout-overlay">
+      <div class="checkout-modal">
+        <!-- Step 1: Address -->
+        <div id="address-step">
+          <h2 id="modal-title">Shipping Address 📍</h2>
+          <form id="address-form" onsubmit="event.preventDefault(); startPayment();">
+            <div class="form-group" style="text-align: left; margin-bottom: 15px;">
+              <label for="street">Street / Landmark</label>
+              <input type="text" id="street" placeholder="e.g. 123 Main St" required />
+            </div>
+            <div class="form-group" style="text-align: left; margin-bottom: 15px;">
+              <label for="city">City</label>
+              <input type="text" id="city" placeholder="e.g. Mandya" required />
+            </div>
+            <div class="form-group" style="text-align: left; margin-bottom: 20px;">
+              <label for="pincode">Pincode</label>
+              <input type="text" id="pincode" placeholder="e.g. 571401" maxlength="6" required />
+            </div>
+            <button type="submit" class="checkout-btn">Proceed to Payment →</button>
+            <button type="button" class="continue-shopping" onclick="hideModal()" style="border:none; background:none; margin-top:10px; width:100%;">Cancel</button>
+          </form>
+        </div>
+
+        <!-- Step 2: Payment (Initially Hidden) -->
+        <div id="payment-step" style="display: none;">
+          <h2 id="modal-title">Scan to Pay 💳</h2>
+          <div class="qr-container">
+            <img src="./scan.jpg" alt="Payment QR" id="qr-image" />
+          </div>
+          <p class="modal-amount">Total Amount: <span id="modal-total-amount">₹ 0</span></p>
+          <div class="timer-container">
+            <p id="timer-text">Order will be placed in <span id="seconds">20</span>s...</p>
+            <div class="progress-bar">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+          <p class="payment-status">Scanning for payment...</p>
+        </div>
       </div>
     </div>
 
@@ -113,10 +156,11 @@
         <div class="footer-section links">
           <h3>Quick Links</h3>
           <ul>
-            <li><a href="./HomePage.html">Home</a></li>
+            <li><a href="./home.html">Home</a></li>
             <li><a href="./cart.html">Shopping Cart</a></li>
             <li><a href="./wishlist.html">My Wishlist</a></li>
-            <li><a href="./login.html">Login</a></li>
+            <li><a href="./orders.html">Order History</a></li>
+            <li><a href="./index.html">Login</a></li>
             <li><a href="./signup.html">Register</a></li>
           </ul>
         </div>
